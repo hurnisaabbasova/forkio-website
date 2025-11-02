@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forkio Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 100px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-logo img {
+      width: 50px;
+      height: auto;
+    }
+
+    .logo-text {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .navbar-nav {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      margin-left: 200px;
+    }
+
+    .navbar-nav a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav a:hover {
+      color: #a78bfa;
+    }
+
+    .navbar-button {
+      min-width: 180px;
+      height: 50px;
+      background: #ffffff;
+      color: #8D81AC;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .navbar-button:hover {
+      background: #8D81AC;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url("background3.png") center top / cover no-repeat;
+      height: 118vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      padding-top: 180px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 82px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .hero-content .subtitle {
+      font-family: 'Lato', sans-serif;
+      font-size: 30px;
+      color: #8D81AC;
+      margin-bottom: 20px;
+    }
+
+    .hero-content .version {
+      font-size: 16px;
+      color: #848E97;
+      text-transform: uppercase;
+    }
+
+    /* Download Section */
+    .download-wrapper {
+      position: relative;
+      background: #fff;
+      text-align: center;
+      margin-top: -100px;
+      padding: 40px 0 30px;
+      z-index: 5;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #8D81AC;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 15px 60px;
+      border-radius: 50px;
+      border: 2px solid #8D81AC;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0px 3px 10px rgba(141, 129, 172, 0.3);
+      position: relative;
+      top: -64px;
+    }
+
+    .download-btn:hover {
+      background: #8D81AC;  
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .trial {
+      margin-top: -40px;
+      color: #848E97;
+      font-size: 14px;
+      position: relative;
+      top: -10px;
+    }
+
+    /* Editor Section */
+    .editor {
+      text-align: center;
+      padding: 50px 20px;
+      background: #fff;
+      color: #333;
+      margin-top: -20px;
+    }
+
+    .editor h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 54px;
+      color: #635C73;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .editor p {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 21px;
+      line-height: 32px;
+      color: #333;
+      max-width: 860px;
+      margin: 0 auto 40px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .social-icons img {
+      height: 28px;
+      width: auto;
+    }
+
+    /* Features Section */
+    .features {
+      background: #F4F4F4;
+      padding: 120px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 60px;
+    }
+
+    .features-left {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      gap: 65px;
+      padding-left: 0;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 25px;
+    }
+
+    .feature img {
+      width: 60px;
+      height: auto;
+    }
+
+    .feature-content h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: #323232;
+      margin-bottom: 10px;
+    }
+
+    .feature-content p {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 25px;
+      color: #848E97;
+      max-width: 410px;
+    }
+
+    .features-right {
+      flex: 1;
+      text-align: center;
+      margin-left: -60px;
+      overflow: visible;
+      position: relative;
+    }
+
+    .features-right h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 50px;
+      color: #8D81AC;
+      margin-bottom: 40px;
+      margin-left: -60px;
+    }
+
+    .features-right img {
+      width: 130%;
+      height: 105%;
+      display: block;
+      margin-left: -70px;
+      max-width: none;
+      border-radius: 0;
+      box-shadow: none;
+      transform-origin: center;
+    }
+
+  .testimonials {
+  background: url("background1.png") center top / cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 160px 100px 80px; /* bring back bottom padding but not too much */
+  position: relative;
+  margin-bottom: 0;
+  min-height: 100vh; /* makes sure image fills screen again */
+}
+
+
+    .testimonials h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 50px;
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 60px;
+      margin-top: -40px;
+    }
+
+    .testimonial-logos {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 80px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .testimonial {
+      flex: 1;
+      min-width: 250px;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    /* ICON FIX */
+    .testimonial img {
+      max-height: 55px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 25px;
+      display: inline-block;
+      vertical-align: middle;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+    }
+
+    /* TNW special fix */
+    .testimonial img[alt*="TNW"] {
+      max-width: 130px; /* smaller width so it matches others visually */
+      height: auto;
+    }
+
+    .testimonial p {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      line-height: 24px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .second-row {
+      margin-top: 40px;
+    }
+.footer-text {
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  color:#A291A5;
+;
+  opacity: 0.9;
+  max-width: 900px;
+  margin: 150px auto -100px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 3;
+}
+
+/* the line under the text */
+.footer-text::after {
+  content: "";
+  display: block;
+  width: 780px; /* exact width from your Figma */
+  height: 2px;
+  background: #645766; /* color you sent */
+  margin: 20px auto 0; /* space between text and line */
+  opacity: 0.8;
+}
+
+
+  .final-bg {
+  background: url("background5.png") center center / cover no-repeat;
+  height: 500px;
+  width: 100%;
+  position: relative;
+  margin-top: 0;
+  padding-top: 0;
+}
+.pricing {
+  background: url("background5.png") center center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 100px 80px;
+  position: relative;
+  margin: 0;
+}
+
+.pricing h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  margin-bottom: 60px;
+}
+
+.pricing-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+/* base style — rectangular */
+.pricing-card {
+  width: 260px;
+  height: 470px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  border-radius: 0; /* ✅ no round corners */
+  padding: 50px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+/* small top transparent overlay */
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 95px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* text styles */
+.pricing-card h3 {
+  font-size: 22px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.price {
+  font-size: 62px;
+  font-weight: 700;
+  color: #fff;
+  margin: 10px 0;
+}
+
+.period {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.sep {
+  width: 60px;
+  height: 5px;
+  background: #8D81AC;
+  margin: 15px auto 25px;
+}
+
+.desc {
+  font-size: 16px;
+  color: #fff;
+  line-height: 22px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* buttons */
+.pricing-card button {
+  width: 165px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 15px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pricing-card button:hover {
+  background: #8D81AC;
+}
+
+/* hover grow animation */
+.pricing-card:hover {
+  transform: scale(1.1); /* ✅ smooth enlargement */
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* agency box (the highlighted one) */
+.pricing-card.highlight {
+  background: rgba(61, 49, 77, 0.9);
+  height: 540px; /* ✅ taller than others */
+  margin-top: -10px; /* ✅ pushes it slightly upward */
+  margin-bottom: -25px; /* ✅ stretches downward too */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+  transform: scale(1.05);
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+/* hover makes it pop a bit more */
+.pricing-card.highlight:hover {
+  transform: scale(1.12);
+  background: rgba(80, 65, 100, 0.95);
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-logo">
+      <img src="logo.png" alt="Forkio Logo">
+      <span class="logo-text">ForkIO</span>
+    </div>
+    <nav class="navbar-nav">
+      <a href="#hero">Overview</a>
+      <a href="#editor">About Fork</a>
+      <a href="#features">Buying Options</a>
+      <a href="#contact">Support</a>
+    </nav>
+    <button class="navbar-button">Buy Now</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Fork App</h1>
+      <p class="subtitle">A real gamechanger in the world of web development</p>
+      <p class="version">V. 2.8 FOR MAC AND WINDOWS</p>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <div class="download-wrapper">
+    <a href="#" class="download-btn">Download For Free Now</a>
+    <p class="trial">Unlimited 30-Days Trial Period</p>
+  </div>
+
+  <!-- Editor Section -->
+  <section class="editor" id="editor">
+    <h2>Revolutionary Editor</h2>
+    <p>
+      Aenean cursus imperdiet nisl id fermentum. Aliquam pharetra dui laoreet vulputate dignissim. 
+      Sed id metus id quam auctor molestie eget ut augue.
+    </p>
+    <div class="social-icons">
+      <img src="logos.png" alt="Social Icons">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="features-left">
+      <div class="feature">
+        <img src="icon1.png" alt="Icon 1">
+        <div class="feature-content">
+          <h3>Creatred to Make The Web Better</h3>
+          <p>Aenean cursus imperdiet nisl id fermentum. Aliquam pharetra dui laoreet vulputate dignissim. Sed id metus id quam auctor molestie eget ut augue.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <img src="icon2.png" alt="Icon 2">
+        <div class="feature-content">
+          <h3>Incredibly Powerful Tool</h3>
+          <p>Maecenas eu dictum felis, a dignissim nibh. Mauris rhoncus felis odio, ut volutpat massa placerat ac. Curabitur dapibus iaculis mi gravida luctus. Aliquam erat volutpat.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <img src="icon3.png" alt="Icon 3">
+        <div class="feature-content">
+          <h3>Experimental Stuff</h3>
+          <p>Maecenas eu dictum felis, a dignissim nibh. Mauris rhoncus felis odio, ut volutpat massa placerat ac. Curabitur dapibus iaculis mi gravida luctus. Aliquam erat volutpat.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <img src="icon4.png" alt="Icon 4">
+        <div class="feature-content">
+          <h3>Creatred to Make The Web Better</h3>
+          <p>Maecenas eu dictum felis, a dignissim nibh. Mauris rhoncus felis odio, ut volutpat massa placerat ac. Curabitur dapibus iaculis mi gravida luctus. Aliquam erat volutpat.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-right">
+      <h2>&lt;Here is what you get&gt;</h2>
+      <img src="editor.png" alt="Editor Image">
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>People Are Talking About Fork</h2>
+
+    <div class="testimonial-logos">
+      <div class="testimonial">
+        <img src="3.png" alt="Smashing Magazine Logo">
+        <p>Sed vestibulum scelerisque urna, eu finibus leo facilisis sit amet. Proin id dignissim magna. Sed varius urna et pulvinar venenatis.</p>
+      </div>
+      <div class="testimonial">
+        <img src="4.png" alt="Codrops Logo">
+        <p>Donec euismod dolor ut ultricies consequat. Vivamus urna ipsum, rhoncus molestie neque ac, mollis eleifend nibh.</p>
+      </div>
+      <div class="testimonial">
+        <img src="5.png" alt="W Logo">
+        <p>In efficitur in velit et tempus. Duis nec odio dapibus, suscipit erat fringilla, imperdiet nibh. Morbi tempus auctor felis ac vehicula.</p>
+      </div>
+    </div>
+
+    <div class="testimonial-logos second-row">
+      <div class="testimonial">
+        <img src="6.png" alt="Pixel Buddha Logo">
+        <p>Sed vestibulum scelerisque urna, eu finibus leo facilisis sit amet. Proin id dignissim magna. Sed varius urna et pulvinar venenatis.</p>
+      </div>
+      <div class="testimonial">
+        <img src="7.png" alt="Creative Bloq Logo">
+        <p>Praesent ut eros tristique, malesuada lectus vel, lobortis massa. Nulla facilisis lorem id arcu consequat faucibus.</p>
+      </div>
+      <div class="testimonial">
+        <img src="8.png" alt="TNW Logo">
+        <p>Fusce pharetra erat id odio blandit, nec pharetra eros venenatis. Pellentesque porttitor cursus massa et vestibulum.</p>
+      </div>
+    </div>
+
+    <p class="footer-text">
+      Duis lobortis arcu sed arcu tincidunt feugiat. Nulla nisi mauris, facilisis vitae aliquet id, imperdiet quis nibh. Donec eget elit eu libero tincidunt consequat nec elementum orci. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+    </p>
+
+
+
+    
+  </section>
+
+
+<section class="pricing">
+  <h2>Fork Subscription Pricing</h2>
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <h3>Students</h3>
+      <div class="price">$29</div>
+      <div class="period">Per Month</div>
+      <div class="sep"></div>
+      <div class="desc">Personal License</div>
+      <button>Purchase</button>
+    </div>
+
+    <div class="pricing-card">
+      <h3>Professional</h3>
+      <div class="price">$59</div>
+      <div class="period">Per Month</div>
+      <div class="sep"></div>
+      <div class="desc">Professional License<br>Email Support</div>
+      <button>Purchase</button>
+    </div>
+
+    <div class="pricing-card highlight">
+      <h3>Agency</h3>
+      <div class="price">$99</div>
+      <div class="period">Per Month</div>
+      <div class="sep"></div>
+      <div class="desc">1–12 Team Members<br>Phone Support</div>
+      <button>Purchase</button>
+    </div>
+
+    <div class="pricing-card">
+      <h3>Enterprise</h3>
+      <div class="price">$159</div>
+      <div class="period">Per Month</div>
+      <div class="sep"></div>
+      <div class="desc">Unlimited Team Members<br>24/7 Phone Support</div>
+      <button>Purchase</button>
+    </div>
+  </div>
+</section>
+
+
+
+   <section class="final-bg"></section>
+
+
+</body>
+</html>
